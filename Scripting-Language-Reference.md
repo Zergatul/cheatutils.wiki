@@ -27,6 +27,17 @@ Immutable string, like in Java. As opposed to Java cannot be `null`, can be comp
 
 # Expressions
 ## Conversions
+If left or right operand is `int` and other is `float`, `int` is cast to `float`. Examples:
+```java
+float x = 2.1;
+if (2.1 > 2) { // int literal is converted to 2.0 float
+    module.doSomething();
+}
+```
+Same happens when you declare variable.
+
+When you specify arguments for method call, arguments can be implicitly coverted: `int` -> `float`, `int` -> `string`.
+
 ## Conditional expression
 Example:
 ```java
@@ -47,7 +58,7 @@ Examples:
 ```java
 boolean b1 = x && y; // and
 boolean b2 = x || y; // or
-boolean b3 = ~b2; // not
+boolean b3 = !b2; // not
 ```
 
 ## Unary arithmetic and bitwise operations
