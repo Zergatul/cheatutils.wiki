@@ -14,7 +14,6 @@ The following tokens are operators:
 <       >       <=      >=      ==      !=
 ```
 
-
 # Data model
 ## Types
 ### `boolean`
@@ -28,3 +27,79 @@ Immutable string, like in Java. As opposed to Java cannot be `null`, can be comp
 
 # Expressions
 ## Conversions
+## Conditional expression
+Example:
+```java
+int x = module.isEnabled() ? 123 : 456;
+```
+
+## Comparisons
+Examples:
+```java
+b = x > y; // greater than
+b = x < y; // less than
+b = x >= y; // greater than or equals
+b = x <= y; // less than or equals
+```
+
+## Boolean operations
+Examples:
+```java
+boolean b1 = x && y; // and
+boolean b2 = x || y; // or
+boolean b3 = ~b2; // not
+```
+
+## Unary arithmetic and bitwise operations
+Examples:
+```java
+x = -y;
+x = +y;
+x = ~y; // binary inversion
+```
+
+## Binary arithmetic operations
+Examples:
+```java
+x = a + b;
+x = a - b;
+x = a * b;
+x = a / b;
+x = a % b; // remainder
+```
+
+# Simple statements
+## Variable declaration statement
+Examples:
+```java
+boolean b; // declaration with no initial value
+int x = y + 10; // declaration with initial value
+```
+When you declare variable with no initial value it implicitly receives default initial value for its type. Variable can be accessed only within block it was declared.
+
+## Assign statement
+Example:
+```java
+x = x + y + module.getSomething();
+```
+
+## Method call statement
+Example:
+```java
+module.setSomething(123);
+```
+
+# Compound statements
+## `if` statement
+The `if` statement is used for conditional execution. May contain optional `else` block. Examples:
+```java
+if (x == y) {
+    module.doSomething();
+}
+
+if (a > b) {
+    module.doX();
+} else {
+    module.doY();
+}
+```
