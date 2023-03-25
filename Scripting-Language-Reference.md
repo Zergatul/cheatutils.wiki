@@ -36,7 +36,7 @@ if (2.1 > 2) { // int literal is converted to 2.0 float
 ```
 Same happens when you declare variable.
 
-When you specify arguments for method call, arguments can be implicitly coverted: `int` -> `float`, `int` -> `string`.
+When you specify arguments for method call, arguments can be implicitly converted: `int` -> `float`, `int` -> `string`. Compiler finds acceptable method overload which requires minimum type conversions.
 
 ## Conditional expression
 Example:
