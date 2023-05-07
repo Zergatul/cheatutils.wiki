@@ -77,6 +77,8 @@ x = a - b;
 x = a * b;
 x = a / b;
 x = a % b; // remainder
+x = a !/ b; // floor div, example -5 !/ 16 = -1
+x = a !% b; // floor mod, example -5 !/ 16 = 11
 ```
 
 # Simple statements
