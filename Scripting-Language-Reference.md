@@ -9,7 +9,7 @@ You can see language grammar file here: https://github.com/Zergatul/cheatutils/b
 The following tokens are operators:
 
 ```
-+       -       *       /       %
++       -       *       /       %       !/      !%
 ~       !       &&      ||
 <       >       <=      >=      ==      !=
 ```
