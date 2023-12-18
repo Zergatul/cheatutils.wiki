@@ -42,3 +42,25 @@ if (villagerRoller.isActive()) {
     main.addText(villagerRoller.getState());
 }
 ```
+
+### Show message in chat when Block ESP sees new blocks in render distance
+
+Script for Events Scripting. `shulker_box` should be added to Block ESP (possibly part of the group):
+```
+static boolean SkipShulkerMessage = false;
+static int LastShulkerAmount = 0;
+
+events.onTickEnd(() => {
+    int currentShulkerAmount = blocks.getCount("minecraft:shulker_box");
+    if (currentShulkerAmount > LastShulkerAmount && !SkipShulkerMessage) {
+        main.systemMessage("New shulkers!");
+
+        SkipShulkerMessage = true;
+        delayed.run(20 * 5, () => {
+            SkipShulkerMessage = false;
+        });
+    }
+    
+    LastShulkerAmount = currentShulkerAmount;
+});
+```
