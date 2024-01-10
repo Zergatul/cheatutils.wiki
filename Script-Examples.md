@@ -1,4 +1,4 @@
-Villager Roller script from tutorial:
+### Villager Roller script from tutorial
 
 ```c#
 float perc = 100.0 * villagerRoller.getPrice() / villagerRoller.getMinPrice();
@@ -62,5 +62,32 @@ events.onTickEnd(() => {
     }
     
     LastShulkerAmount = currentShulkerAmount;
+});
+```
+
+### Turn off Kill Aura once you leave your farm or get teleported
+
+For Events Scripting module:
+```c#
+events.onTickEnd(() => {
+    if (killAura.isEnabled()) {
+        float playerX = player.getX();
+        float playerY = player.getY();
+        float playerZ = player.getZ();
+        
+        float farmX = 123;
+        float farmY = 100;
+        float farmZ = 456;
+        float radius = 10;
+        
+        float dx = farmX - playerX;
+        float dy = farmY - playerY;
+        float dz = farmZ - playerZ;
+        
+        if (dx * dx + dy * dy + dz * dz > radius * radius) {
+            main.systemMessage("#FF0000", "Leaving farm area detected, Kill Aura disabled");
+            killAura.disable();
+        }
+    }
 });
 ```
