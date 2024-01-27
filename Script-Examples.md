@@ -91,3 +91,22 @@ events.onTickEnd(() => {
     }
 });
 ```
+
+### Automatic wheat farm for Block Automation
+```c#
+int x = currentBlock.getX();
+int y = currentBlock.getY();
+int z = currentBlock.getZ();
+
+if (game.blocks.canBeReplaced(x, y, z)) {
+    if (game.blocks.getId(x, y - 1, z) == "minecraft:farmland") {
+        blockAutomation.useItem("wheat_seeds", "from-top");
+    }
+}
+
+if (game.blocks.getId(x, y, z) == "minecraft:wheat") {
+    if (game.blocks.getIntegerTag(x, y, z, "age") == 7) {
+        blockAutomation.breakBlock();
+    }
+}
+```
