@@ -110,3 +110,17 @@ if (game.blocks.getId(x, y, z) == "minecraft:wheat") {
     }
 }
 ```
+
+### Trigger Bot
+```c#
+events.onTickEnd(() => {
+   if (player.target.hasEntity()) {
+        int entityId = player.target.getEntityId();
+        if (game.entities.getType(entityId) == "minecraft:zombie") {
+            if (player.getAttackCooldown() == 0) {
+                player.attack(entityId);
+            }
+        }
+    }
+});
+```
